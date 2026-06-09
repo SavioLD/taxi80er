@@ -44,6 +44,8 @@
 
   --gutter: clamp(18px, 5vw, 56px);
   --shell:  1200px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
 }
 
 * { box-sizing: border-box; }
@@ -475,10 +477,11 @@ h3 { font-size: clamp(19px, 2.4vw, 23px); }
 
 /* ---------- Sticky mobile CTA ---------- */
 .sticky-cta {
-  position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 900;
+  position: fixed; left: 12px; right: 12px; z-index: 940;
+  bottom: calc(12px + var(--safe-b));
   display: none; gap: 10px;
 }
-.sticky-cta .btn { flex: 1; box-shadow: var(--shadow-lg); }
+.sticky-cta .btn { flex: 1; box-shadow: var(--shadow-lg); min-height: 54px; }
 .sticky-cta .btn--call { flex: 0 0 auto; width: 56px; padding: 0; }
 
 /* ---------- Reveal ---------- */
@@ -547,7 +550,10 @@ textarea.calc__input { min-height: 120px; resize: vertical; line-height: 1.5; }
 .cookie p a { color: var(--yellow); }
 .cookie__actions { display: flex; gap: 10px; flex-wrap: wrap; }
 @media (max-width: 880px) {
-  .cookie { bottom: 84px; }
+  .cookie { bottom: calc(80px + var(--safe-b)); left: 10px; right: 10px; padding: 14px 16px; }
+  .cookie p { flex-basis: 100%; }
+  .cookie__actions { width: 100%; }
+  .cookie__actions .btn { flex: 1; min-height: 46px; }
   .usps { grid-template-columns: 1fr; }
   .contact-grid { grid-template-columns: 1fr; }
 }
@@ -577,7 +583,11 @@ textarea.calc__input { min-height: 120px; resize: vertical; line-height: 1.5; }
   .split__media { order: -1; }
   .cta { grid-template-columns: 1fr; }
   .sticky-cta { display: flex; }
-  body { padding-bottom: 76px; }
+  body { padding-bottom: calc(86px + var(--safe-b)); }
+  /* volle, gut tappbare Buttons auf dem Handy */
+  .hero__cta { gap: 10px; }
+  .hero__cta .btn { width: 100%; }
+  .ablauf-actions .btn { width: 100%; }
 }
 @media (max-width: 560px) {
   .svc-grid { grid-template-columns: 1fr; }
@@ -897,11 +907,21 @@ body.tx-locked { overflow: hidden; }
 .tx-send svg { width: 18px; height: 18px; }
 .tx-note { margin: 8px 4px 0; color: var(--muted-2); font-size: 11.5px; line-height: 1.45; }
 
+@media (max-width: 880px) {
+  /* über der Sticky-CTA platzieren, Safe-Area berücksichtigen */
+  .tx-chat-toggle { right: 14px; bottom: calc(80px + var(--safe-b)); width: 56px; height: 56px; }
+  .tx-chat-panel { right: 10px; left: 10px; bottom: calc(80px + var(--safe-b)); width: auto; max-width: none; height: min(72vh, calc(100vh - 150px)); }
+}
+@supports (height: 100dvh) {
+  @media (max-width: 880px) {
+    .tx-chat-panel { height: min(72dvh, calc(100dvh - 150px)); }
+  }
+}
 @media (max-width: 600px) {
-  .tx-chat-toggle { right: 14px; bottom: 84px; width: 56px; height: 56px; }
-  .tx-chat-panel { right: 10px; left: 10px; bottom: 84px; width: auto; max-width: none; height: min(72vh, calc(100vh - 120px)); }
   body.tx-chat-locked { overflow: hidden; }
 }
+/* Chat-Button ausblenden, solange der Cookie-Hinweis sichtbar ist (kein Überlappen) */
+body.cookie-open .tx-chat-toggle { opacity: 0; visibility: hidden; pointer-events: none; transform: scale(.85); }
 
 /* ============================================================
    RECHTLICHES
@@ -916,3 +936,53 @@ body.tx-locked { overflow: hidden; }
 .legal ul { padding-left: 20px; }
 .legal a { color: var(--yellow); }
 .legal__back { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--yellow); margin-bottom: 28px; font-family: var(--font-display); }
+
+/* ============================================================
+   MOBILE-FEINSCHLIFF (sehr spezifisch fürs Handy)
+   ============================================================ */
+/* iOS: Eingabefelder >= 16px verhindern den Auto-Zoom beim Fokus */
+@media (max-width: 640px) {
+  input, select, textarea,
+  .calc__input, .calc__select,
+  .mini-est input, .mini-est select,
+  .tx-bk-field input, .tx-bk-field select, .tx-bk-field textarea,
+  .tx-mn-lookup__row input, .tx-chat-input { font-size: 16px; }
+  /* select-Pfeil-Platz, damit Text nicht unter den nativen Pfeil rutscht */
+  .calc__select, .mini-est select, .tx-bk-field select { padding-right: 38px; }
+}
+/* Volle, sicher tappbare Buttons & Menüpunkte */
+@media (max-width: 560px) {
+  .btn { min-height: 48px; }
+  .cta__actions .btn { width: 100%; }
+  .topbar__mobile a { min-height: 50px; display: flex; align-items: center; }
+  .faq-item summary { padding: 18px; }
+  .section-head p { font-size: 16px; }
+}
+/* Lange Tarif-Labels sauber umbrechen, Preis bleibt rechts */
+@media (max-width: 480px) {
+  .tarif__row { align-items: flex-start; }
+  .tarif__row span { flex: 1; min-width: 0; }
+  .tarif__row b { white-space: nowrap; }
+  .calc__price { font-size: clamp(40px, 13vw, 56px); }
+}
+/* Modal-Höhe dynamisch (gegen das Springen der mobilen Adressleiste) */
+@supports (height: 100dvh) {
+  .tx-bk-modal { max-height: calc(100dvh - 24px); }
+}
+@supports (height: 100dvh) {
+  @media (max-width: 520px) { .tx-bk-modal { max-height: calc(100dvh - 12px); } }
+}
+/* Sehr kleine Geräte: horizontalen Überlauf vermeiden */
+@media (max-width: 360px) {
+  :root { --gutter: 14px; }
+  .brand__word { font-size: 19px; }
+  .hero__badge { font-size: 11px; padding: 7px 11px; }
+}
+/* Systemwunsch „weniger Bewegung" respektieren */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}

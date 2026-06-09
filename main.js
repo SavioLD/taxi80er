@@ -82,12 +82,16 @@
     var decided = false;
     try { decided = !!localStorage.getItem(KEY); } catch (e3) {}
     if (!decided) {
-      setTimeout(function () { cookie.classList.add("is-show"); }, 900);
+      setTimeout(function () {
+        cookie.classList.add("is-show");
+        document.body.classList.add("cookie-open");
+      }, 900);
     }
     cookie.querySelectorAll("[data-cookie]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         try { localStorage.setItem(KEY, btn.getAttribute("data-cookie")); } catch (e4) {}
         cookie.classList.remove("is-show");
+        document.body.classList.remove("cookie-open");
       });
     });
   }
