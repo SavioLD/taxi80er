@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="de-DE">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ⚠️ DEMO/PITCH-SEITE für Taxi 80er GmbH. Platzhalter (Telefon, Adresse,
+     Tarif, Webhook, KI-Endpoint) zentral in js/config.js pflegen. -->
+
+<title>Taxi 80er GmbH · Villingen-Schwenningen – Taxi online buchen, 24/7</title>
+<meta name="description" content="Taxi 80er GmbH in Villingen-Schwenningen: Ihr zuverlässiges Taxi rund um die Uhr. Jetzt online Fahrt buchen, Preis sofort schätzen – Flughafentransfer, Krankenfahrten, Fernfahrten & mehr. Pünktlich, sicher, freundlich." />
+<meta name="keywords" content="Taxi Villingen-Schwenningen, Taxi VS, Taxi 80er, Flughafentransfer Villingen, Krankenfahrt VS, Taxi buchen online, Taxi Schwarzwald-Baar, Fernfahrt Taxi, Bahnhof Transfer Villingen" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content="#0c0c0e" />
+<meta name="format-detection" content="telephone=yes" />
+<meta name="geo.region" content="DE-BW" />
+<meta name="geo.placename" content="Villingen-Schwenningen" />
+
+<link rel="canonical" href="https://infotaxi80er.de/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="de_DE" />
+<meta property="og:site_name" content="Taxi 80er GmbH" />
+<meta property="og:title" content="Taxi 80er GmbH · Villingen-Schwenningen – Taxi online buchen" />
+<meta property="og:description" content="Ihr Taxi in Villingen-Schwenningen – rund um die Uhr. Online buchen & Preis sofort schätzen." />
+<meta property="og:url" content="https://infotaxi80er.de/" />
+
+<link rel="icon" type="image/svg+xml" href="logo.svg" />
+<link rel="apple-touch-icon" href="logo.svg" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Archivo+Black&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TaxiService",
+  "name": "Taxi 80er GmbH",
+  "url": "https://infotaxi80er.de/",
+  "areaServed": [
+    { "@type": "City", "name": "Villingen-Schwenningen" },
+    { "@type": "AdministrativeArea", "name": "Schwarzwald-Baar-Kreis" }
+  ],
+  "telephone": "+49 7721 808080",
+  "provider": {
+    "@type": "LocalBusiness",
+    "name": "Taxi 80er GmbH",
+    "image": "https://infotaxi80er.de/logo.svg",
+    "telephone": "+49 7721 808080",
+    "email": "info@infotaxi80er.de",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Musterstraße 80",
+      "postalCode": "78050",
+      "addressLocality": "Villingen-Schwenningen",
+      "addressRegion": "BW",
+      "addressCountry": "DE"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+      "opens": "00:00", "closes": "23:59"
+    }
+  },
+  "availableChannel": {
+    "@type": "ServiceChannel",
+    "serviceUrl": "https://infotaxi80er.de/#preisrechner",
+    "name": "Online-Fahrtbuchung"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Kann ich mein Taxi online buchen?", "acceptedAnswer": { "@type": "Answer", "text": "Ja. Geben Sie Route und Wunschzeit ein, sehen sofort eine Preisschätzung und erhalten einen Fahrt-Code, mit dem Sie Ihre Fahrt jederzeit verwalten können." } },
+    { "@type": "Question", "name": "Sind Sie rund um die Uhr erreichbar?", "acceptedAnswer": { "@type": "Answer", "text": "Ja, wir sind 24 Stunden an 7 Tagen die Woche für Sie da – auch nachts, am Wochenende und an Feiertagen." } },
+    { "@type": "Question", "name": "Übernehmen Sie Krankenfahrten?", "acceptedAnswer": { "@type": "Answer", "text": "Ja, wir fahren Sie sicher zu Arzt, Klinik oder Therapie – auf Wunsch mit Unterstützung." } }
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- ============ TOPBAR ============ -->
+<header class="topbar">
+  <div class="shell topbar__inner">
+    <a href="index.html" class="brand" aria-label="Taxi 80er GmbH – Startseite">
+      <img src="logo.svg" alt="" class="brand__mark" />
+      <span class="brand__word">Taxi<b>80er</b><small>Villingen-Schwenningen</small></span>
+    </a>
+    <nav class="topbar__nav" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#preisrechner">Preisrechner</a>
+      <a href="#ablauf">So funktioniert's</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#faq">FAQ</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="#" class="topbar__mgmt" data-tx-manage>Meine Fahrt</a>
+    </nav>
+    <a href="#" class="btn btn--sm topbar__cta" data-tx-book>
+      Fahrt buchen
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+    <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+  <div class="topbar__mobile" id="mobileNav">
+    <a href="#leistungen">Leistungen</a>
+    <a href="#preisrechner">Preisrechner</a>
+    <a href="#ablauf">So funktioniert's</a>
+    <a href="#ueber-uns">Über uns</a>
+    <a href="#faq">FAQ</a>
+    <a href="#kontakt">Kontakt</a>
+    <a href="#" data-tx-manage>Meine Fahrt verwalten</a>
+    <a href="#" class="btn btn--block" data-tx-book>Fahrt buchen</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="shell hero__inner">
+    <div class="hero__content">
+      <span class="hero__badge"><span class="dot"></span> Rund um die Uhr · 7 Tage die Woche</span>
+      <h1>Ihr Taxi in <em>Villingen-Schwenningen</em> – in 30 Sekunden gebucht.</h1>
+      <p class="hero__sub">Pünktlich, sicher und freundlich ans Ziel. Buchen Sie online, sehen Sie den Preis sofort und verwalten Sie Ihre Fahrt mit einem persönlichen Code – ganz ohne Warteschleife.</p>
+      <div class="hero__cta">
+        <button class="btn btn--lg" data-tx-book>
+          Jetzt Fahrt buchen
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <a href="tel:+497721808080" class="btn btn--ghost btn--lg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          07721 / 80 80 80
+        </a>
+      </div>
+      <ul class="hero__trust">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Festpreis-Schätzung vorab</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Fahrt jederzeit stornier-/verschiebbar</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Moderne Fahrzeuge</li>
+      </ul>
+    </div>
+
+    <aside class="hero__card reveal" data-mini>
+      <div class="hero__card-h">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-4l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v4M3 13h18"/></svg></span>
+        <div><b>Schnell-Preis &amp; Buchung</b><span>Preis-Schätzung in Sekunden</span></div>
+      </div>
+      <div class="mini-est">
+        <div class="mini-est__row">
+          <label for="miniZiel">Wohin soll es gehen?</label>
+          <select id="miniZiel" data-mini-ziel aria-label="Ziel wählen"></select>
+        </div>
+        <div class="mini-est__result">
+          <span data-mini-sub>ab Villingen-Schwenningen</span>
+          <b data-mini-amount>—</b>
+        </div>
+      </div>
+      <button class="btn btn--lg" data-mini-book>
+        Diese Fahrt buchen
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </button>
+      <p class="hero__card-note">Unverbindliche Schätzung auf Basis des Beispieltarifs. Der verbindliche Fahrpreis richtet sich nach dem geeichten Taxameter.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ TRUST STRIP ============ -->
+<section class="trust">
+  <div class="shell trust__inner">
+    <span class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 24/7 erreichbar</span>
+    <span class="trust__sep"></span>
+    <span class="trust__item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg> 4,9 von 5 Sternen</span>
+    <span class="trust__sep"></span>
+    <span class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Flughäfen Zürich · Stuttgart · Basel</span>
+    <span class="trust__sep"></span>
+    <span class="trust__item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg> Alle Kassen bei Krankenfahrten</span>
+  </div>
+</section>
+
+<!-- ============ LEISTUNGEN ============ -->
+<section class="section" id="leistungen">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow">Unsere Dienstleistungen</span>
+      <h2>Ein Taxi für jeden Anlass.</h2>
+      <p>Vom kurzen Stadthüpfer bis zur Fernfahrt ins Ausland – wir bringen Sie zuverlässig, pünktlich und bequem ans Ziel.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal">
+        <div class="svc__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5L21 16z"/></svg></div>
+        <h3>Flughafentransfer</h3>
+        <p>Bequem und pünktlich zum Flughafen Zürich, Stuttgart oder Basel – mit Gepäckhilfe und Preis vorab.</p>
+        <button class="svc__link" data-tx-book data-tx-art="flughafen">Buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+      <article class="svc reveal">
+        <div class="svc__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></svg></div>
+        <h3>Krankenfahrten</h3>
+        <p>Sichere und zuverlässige Fahrten zu Arztterminen, Klinik und Behandlungen – alle Kassen.</p>
+        <button class="svc__link" data-tx-book data-tx-art="kranken">Buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+      <article class="svc reveal">
+        <div class="svc__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
+        <h3>Geschäftsfahrten</h3>
+        <p>Professionell und diskret zu Ihrem Termin – repräsentativ und immer pünktlich.</p>
+        <button class="svc__link" data-tx-book data-tx-art="geschaeft">Buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+      <article class="svc reveal">
+        <div class="svc__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 11.5 12 3 3.2 11.5M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg></div>
+        <h3>Private Fahrten</h3>
+        <p>Komfortabel und sicher zu jedem Anlass – Ausflug, Restaurant oder Heimweg nach der Feier.</p>
+        <button class="svc__link" data-tx-book data-tx-art="stadt">Buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+      <article class="svc reveal">
+        <div class="svc__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21 8 3M20 21 16 3M12 5v3M12 11v3M12 17v3"/></svg></div>
+        <h3>Fernfahrten</h3>
+        <p>Deutschlandweit &amp; ins benachbarte Ausland – planbar, mit transparenter Preisschätzung.</p>
+        <button class="svc__link" data-tx-book data-tx-art="fern">Buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+      <article class="svc reveal">
+        <div class="svc__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10 12 4l9 6M5 9v11h14V9M9 20v-6h6v6"/></svg></div>
+        <h3>Schulfahrten</h3>
+        <p>Sicher zur Schule und zurück – feste Zeiten, vertraute Fahrer, zuverlässig jeden Tag.</p>
+        <button class="svc__link" data-tx-book data-tx-art="stadt">Buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+      <article class="svc reveal">
+        <div class="svc__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="13" rx="3"/><path d="M5 11h14M9 19l-2 2M15 19l2 2"/></svg></div>
+        <h3>Bahnhof-Transfer</h3>
+        <p>Pünktlich zum Zug oder Abholung am Gleis – für alle, mit Gepäck und ohne Stress.</p>
+        <button class="svc__link" data-tx-book data-tx-art="stadt" data-tx-nach="Bahnhof Villingen" data-tx-km="2">Buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+      <article class="svc reveal">
+        <div class="svc__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></div>
+        <h3>Seniorenfahrten</h3>
+        <p>Zuverlässig per Taxi zu Arzt, Einkauf &amp; Co. – mit Geduld, Zeit und persönlicher Begleitung.</p>
+        <button class="svc__link" data-tx-book data-tx-art="kranken">Buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREISRECHNER ============ -->
+<section class="section section--alt" id="preisrechner">
+  <div class="shell">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow eyebrow--center">Preisrechner</span>
+      <h2>Was kostet Ihre Fahrt?</h2>
+      <p>Schluss mit Rätselraten: Schätzen Sie Ihren Fahrpreis transparent vorab – und buchen Sie mit einem Klick direkt weiter.</p>
+    </div>
+    <div class="calc reveal" data-calc>
+      <div class="calc__panel">
+        <div class="calc__field">
+          <label for="calcVon">Abholadresse <span style="color:var(--muted-2);font-weight:500;">(optional)</span></label>
+          <input class="calc__input" id="calcVon" data-calc-von placeholder="z. B. Rietstraße 12, Villingen" />
+        </div>
+        <div class="calc__field">
+          <label for="calcNach">Zielort</label>
+          <input class="calc__input" id="calcNach" data-calc-nach placeholder="z. B. Flughafen Zürich" />
+        </div>
+        <div class="calc__field">
+          <label>Häufige Ziele ab Villingen-Schwenningen</label>
+          <div class="calc__chips" data-calc-ziele></div>
+        </div>
+        <div class="calc__field">
+          <label for="calcKm">Entfernung in km</label>
+          <input class="calc__input" id="calcKm" type="number" inputmode="numeric" min="0" step="1" data-calc-km placeholder="z. B. 12" />
+        </div>
+        <div class="calc__field">
+          <label for="calcPers">Personen</label>
+          <select class="calc__select" id="calcPers" data-calc-personen>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option><option>8</option>
+          </select>
+        </div>
+        <div class="calc__opts">
+          <label class="calc__check"><input type="checkbox" data-calc-hinrueck /> Hin- und Rückfahrt</label>
+        </div>
+      </div>
+      <div class="calc__panel calc__panel--res">
+        <div class="calc__res-top"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> Geschätzter Fahrpreis</div>
+        <div class="calc__price" data-calc-amount>—</div>
+        <p class="calc__price-sub" data-calc-sub>Entfernung eingeben oder ein häufiges Ziel wählen.</p>
+        <div class="calc__break" data-calc-breakdown></div>
+        <div class="calc__res-cta">
+          <button class="btn btn--lg" data-calc-book>
+            Diese Fahrt buchen
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <p class="calc__note">Unverbindliche Schätzung auf Basis eines Beispieltarifs (Grundpreis + km). Der verbindliche Fahrpreis richtet sich nach dem geeichten Taxameter und dem gültigen Tarif.</p>
+      </div>
+    </div>
+
+    <div class="tarif reveal">
+      <div class="tarif__head">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h12"/></svg>
+        Tarifübersicht
+      </div>
+      <div data-tarif-rows></div>
+      <p class="tarif__note">⚠ Beispieltarif zur Orientierung. Verbindlich ist ausschließlich der gültige, behördlich festgelegte Taxitarif (geeichtes Taxameter).</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABLAUF / AUTOMATISIERUNG ============ -->
+<section class="section" id="ablauf">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow">So funktioniert's</span>
+      <h2>In vier Schritten ins Taxi – komplett digital.</h2>
+      <p>Kein Hin- und Her am Telefon: Anfragen, Code erhalten, fertig. So heben wir uns ab – und Sie behalten jederzeit den Überblick.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <h3>Online anfragen</h3>
+        <p>Route &amp; Wunschzeit in 30 Sekunden eingeben – mit sofortiger Preisschätzung.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Code erhalten</h3>
+        <p>Sie bekommen einen persönlichen Fahrt-Code für Ihre Anfrage.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Bestätigung</h3>
+        <p>Die Zentrale bestätigt Ihre Fahrt – schnell und verbindlich.</p>
+      </div>
+      <div class="step reveal">
+        <h3>Verwalten</h3>
+        <p>Mit dem Code Fahrt einsehen, verschieben oder stornieren – jederzeit.</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;" class="reveal">
+      <button class="btn btn--lg" data-tx-book>Fahrt buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+      <button class="btn btn--outline-y btn--lg" data-tx-manage>Meine Fahrt verwalten</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ÜBER UNS ============ -->
+<section class="section section--alt" id="ueber-uns">
+  <div class="shell split">
+    <div class="split__media reveal" aria-hidden="true">
+      <b>80er</b>
+      <span class="tag">Ihr Taxi in <b>VS &amp; Umgebung</b></span>
+    </div>
+    <div class="split__content reveal">
+      <span class="eyebrow">Über uns</span>
+      <h2>Ihr zuverlässiger Partner in Villingen-Schwenningen.</h2>
+      <p>Taxi 80er GmbH steht für sichere und komfortable Fahrten in Villingen-Schwenningen und Umgebung. Mit langjähriger Erfahrung und einem engagierten Team sorgen wir dafür, dass Sie pünktlich und entspannt an Ihr Ziel gelangen.</p>
+      <p>Ihre Sicherheit und Zufriedenheit stehen bei uns an erster Stelle – rund um die Uhr, freundlich und mit modernen Fahrzeugen.</p>
+      <div class="stat-row">
+        <div class="stat"><b>24/7</b><span>immer erreichbar</span></div>
+        <div class="stat"><b>4,9 ★</b><span>Kundenbewertung</span></div>
+        <div class="stat"><b>100%</b><span>lokal in VS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IHRE FAHRT, UNSER SERVICE ============ -->
+<section class="section">
+  <div class="shell">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow eyebrow--center">Ihre Fahrt, unser Service</span>
+      <h2>Mehr als nur eine Taxifahrt.</h2>
+      <p>Pünktlichkeit, Komfort und freundlicher Service sind unsere Priorität – bei jeder einzelnen Fahrt.</p>
+    </div>
+    <div class="usps">
+      <div class="usp reveal">
+        <div class="usp__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Pünktlich &amp; zuverlässig</h3>
+        <p>Wir sind da, wenn Sie uns brauchen – auf die Minute. Verlassen Sie sich auf uns.</p>
+      </div>
+      <div class="usp reveal">
+        <div class="usp__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>Sicher &amp; komfortabel</h3>
+        <p>Moderne, gepflegte Fahrzeuge und erfahrene Fahrer für eine entspannte Fahrt.</p>
+      </div>
+      <div class="usp reveal">
+        <div class="usp__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div>
+        <h3>Rund um die Uhr</h3>
+        <p>24 Stunden, 7 Tage die Woche – auch nachts, am Wochenende und an Feiertagen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section section--alt">
+  <div class="shell">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow eyebrow--center">Kundenstimmen</span>
+      <h2>Was unsere Fahrgäste sagen.</h2>
+    </div>
+    <div class="tm-grid">
+      <article class="tm reveal">
+        <div class="tm__stars" aria-label="5 von 5 Sternen">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+        </div>
+        <p class="tm__q">„Super Service! Fahrer war sehr freundlich, pünktlich und hilfsbereit. Angenehme Fahrt – absolut empfehlenswert."</p>
+        <div class="tm__p"><div class="tm__av">LH</div><div><div class="tm__name">Lena Hoffmann</div><div class="tm__src">Fahrgast · Villingen</div></div></div>
+      </article>
+      <article class="tm reveal">
+        <div class="tm__stars" aria-label="5 von 5 Sternen">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+        </div>
+        <p class="tm__q">„Ich nutze Taxi 80er regelmäßig für meine Fahrten zum Flughafen. Der Service ist immer zuverlässig und komfortabel. Ich kann mich darauf verlassen, dass ich pünktlich ankomme."</p>
+        <div class="tm__p"><div class="tm__av">AM</div><div><div class="tm__name">Anna Meier</div><div class="tm__src">Fahrgast · Schwenningen</div></div></div>
+      </article>
+      <article class="tm reveal">
+        <div class="tm__stars" aria-label="5 von 5 Sternen">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1L12 2z"/></svg>
+        </div>
+        <p class="tm__q">„Taxi 80er hat mir sehr geholfen, als ich dringend eine Krankenfahrt benötigte. Der Fahrer war sehr hilfsbereit und hat mich sicher zum Arzt gebracht. Vielen Dank!"</p>
+        <div class="tm__p"><div class="tm__av">PW</div><div><div class="tm__name">Peter Weber</div><div class="tm__src">Fahrgast · Villingen-Schwenningen</div></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="shell">
+    <div class="section-head section-head--center reveal">
+      <span class="eyebrow eyebrow--center">Häufige Fragen</span>
+      <h2>Gut zu wissen.</h2>
+    </div>
+    <div class="faq reveal">
+      <details class="faq-item" open>
+        <summary>Kann ich mein Taxi online buchen?</summary>
+        <div class="faq-item__body">Ja! Geben Sie einfach Route und Wunschzeit ein, sehen sofort eine Preisschätzung und erhalten einen <strong>Fahrt-Code</strong>. Damit verwalten Sie Ihre Fahrt jederzeit selbst. Für sofortige Fahrten rufen Sie uns am besten direkt an.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Wie kann ich eine Fahrt verschieben oder stornieren?</summary>
+        <div class="faq-item__body">Klicken Sie oben auf <a href="#" data-tx-manage>„Meine Fahrt"</a> und geben Sie Ihren Fahrt-Code ein. Dort können Sie Ihre Fahrt einsehen, eine Verschiebung anfragen oder sie stornieren – die Zentrale wird automatisch informiert.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Sind Sie auch nachts und am Wochenende erreichbar?</summary>
+        <div class="faq-item__body">Ja, wir sind <strong>rund um die Uhr, 7 Tage die Woche</strong> für Sie da – auch nachts, am Wochenende und an Feiertagen.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Übernehmen Sie Krankenfahrten?</summary>
+        <div class="faq-item__body">Selbstverständlich. Wir fahren Sie sicher zu Arzt, Klinik oder Therapie – auf Wunsch mit Unterstützung beim Ein- und Aussteigen. Sprechen Sie uns auf die Abrechnung mit Ihrer Krankenkasse an.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Wie verbindlich ist die Preisschätzung?</summary>
+        <div class="faq-item__body">Die Schätzung gibt Ihnen vorab eine gute Orientierung. Der verbindliche Fahrpreis richtet sich nach dem <strong>geeichten Taxameter</strong> und dem gültigen Tarif. Bei Fern- und Flughafenfahrten machen wir Ihnen gerne einen Festpreis.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKTFORMULAR ============ -->
+<section class="section section--alt" id="kontakt">
+  <div class="shell">
+    <div class="section-head reveal">
+      <span class="eyebrow">Kontakt</span>
+      <h2>Kontaktieren Sie uns.</h2>
+      <p>Fragen, Wünsche oder eine Sonderfahrt? Schreiben Sie uns – wir melden uns schnellstmöglich. Für sofortige Fahrten rufen Sie uns bitte direkt an.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="cform reveal" id="contactForm" novalidate>
+        <div class="cform__row">
+          <div class="calc__field"><label for="cfName">Name *</label><input class="calc__input" id="cfName" name="name" autocomplete="name" /></div>
+          <div class="calc__field"><label for="cfPhone">Telefonnummer</label><input class="calc__input" id="cfPhone" name="phone" type="tel" autocomplete="tel" /></div>
+        </div>
+        <div class="calc__field"><label for="cfEmail">E-Mail *</label><input class="calc__input" id="cfEmail" name="email" type="email" autocomplete="email" /></div>
+        <div class="calc__field"><label for="cfMsg">Nachricht *</label><textarea class="calc__input" id="cfMsg" name="message" placeholder="Wie können wir Ihnen helfen?"></textarea></div>
+        <div class="cform__ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m22 4-10 10-3-3"/></svg> Vielen Dank! Ihre Nachricht ist eingegangen – wir melden uns zeitnah bei Ihnen.</div>
+        <button class="btn btn--lg" type="submit" style="justify-self:start;">Nachricht senden <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+        <p class="tarif__note" style="padding:0;background:none;">Mit dem Absenden stimmen Sie der Verarbeitung Ihrer Angaben zur Bearbeitung der Anfrage zu (siehe <a href="datenschutz.html">Datenschutz</a>).</p>
+      </form>
+      <aside class="contact-info reveal">
+        <h3>Lieber sofort fahren?</h3>
+        <p style="color:var(--muted);font-size:14.5px;margin:0 0 18px;">Buchen Sie Ihre Fahrt direkt online – mit Preisschätzung und persönlichem Fahrt-Code. Oder rufen Sie an, wir sind rund um die Uhr für Sie da.</p>
+        <div style="display:grid;gap:10px;">
+          <button class="btn btn--block" data-tx-book>Fahrt online buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          <a class="btn btn--ghost btn--block" href="tel:+497721808080"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 07721 / 80 80 80</a>
+          <button class="btn btn--outline-y btn--block" data-tx-manage>Meine Fahrt verwalten</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="section">
+  <div class="shell">
+    <div class="cta reveal">
+      <div>
+        <span class="eyebrow">Jetzt buchen</span>
+        <h2>Bereit für Ihre Fahrt?</h2>
+        <p>Buchen Sie online oder rufen Sie uns an – wir bringen Sie sicher und pünktlich ans Ziel. Rund um die Uhr.</p>
+        <div class="cta__actions">
+          <button class="btn btn--lg" data-tx-book>Fahrt buchen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></button>
+          <a href="tel:+497721808080" class="btn btn--on-y btn--lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Anrufen</a>
+          <button class="btn btn--on-y btn--lg" data-tx-chat-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg> Chat starten</button>
+        </div>
+      </div>
+      <div class="cta__card">
+        <h4>Direkt erreichbar</h4>
+        <div class="cta__contact">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+          <div><div class="lbl">Telefon · 24/7</div><div class="val"><a href="tel:+497721808080">07721 / 80 80 80</a></div></div>
+        </div>
+        <div class="cta__contact">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="m22 6-10 7L2 6"/></svg></span>
+          <div><div class="lbl">E-Mail</div><div class="val"><a href="mailto:info@infotaxi80er.de">info@infotaxi80er.de</a></div></div>
+        </div>
+        <div class="cta__contact">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+          <div><div class="lbl">Standort</div><div class="val">Villingen-Schwenningen</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="shell">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="brand" aria-label="Taxi 80er GmbH">
+          <img src="logo.svg" alt="" class="brand__mark" />
+          <span class="brand__word">Taxi<b>80er</b><small>Villingen-Schwenningen</small></span>
+        </a>
+        <p>Ihr zuverlässiger Taxi-Partner in Villingen-Schwenningen und Umgebung – rund um die Uhr, sicher und freundlich.</p>
+      </div>
+      <div>
+        <h4>Leistungen</h4>
+        <ul>
+          <li><a href="#leistungen">Flughafentransfer</a></li>
+          <li><a href="#leistungen">Krankenfahrten</a></li>
+          <li><a href="#leistungen">Fernfahrten</a></li>
+          <li><a href="#leistungen">Bahnhof-Transfer</a></li>
+          <li><a href="#preisrechner">Preisrechner</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Service</h4>
+        <ul>
+          <li><a href="#" data-tx-book>Fahrt buchen</a></li>
+          <li><a href="#" data-tx-manage>Meine Fahrt verwalten</a></li>
+          <li><a href="#ablauf">So funktioniert's</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="tel:+497721808080">07721 / 80 80 80</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Rechtliches</h4>
+        <ul>
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year">2026</span> Taxi 80er GmbH · Villingen-Schwenningen</span>
+      <span>Webseite by Ländle Digital</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Sticky Mobile CTA -->
+<div class="sticky-cta">
+  <button class="btn btn--block" data-tx-book>Fahrt buchen</button>
+  <a class="btn btn--dark btn--call" href="tel:+497721808080" aria-label="Anrufen">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+</div>
+
+<!-- Cookie-Banner -->
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookie-Hinweis">
+  <p>Diese Website verwendet nur technisch notwendige Speicherung (z. B. für Ihre Fahrt-Buchung im Browser). Details in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+  <div class="cookie__actions">
+    <button class="btn btn--ghost btn--sm" data-cookie="declined">Nur notwendige</button>
+    <button class="btn btn--sm" data-cookie="accepted">Verstanden</button>
+  </div>
+</div>
+
+<!-- Scripts: config zuerst! -->
+<script src="js/config.js"></script>
+<script src="js/booking.js" defer></script>
+<script src="js/rechner.js" defer></script>
+<script src="js/chat-widget.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
